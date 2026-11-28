@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-11-28",
-    "total": 10,
+    "total": 13,
     "news": [
       {
         "id": "https://venturebeat.com/security/crowdstrikes-zscaler-deal-aims-to-give-security-teams-a-single-kill-switch-for-rogue-ai-agents",
@@ -152,9 +152,85 @@
         "relevance_score": 4,
         "relevance_signal": "low",
         "category": "Other"
+      },
+      {
+        "id": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+        "title": "Gmail \"Send as\" ends January 2027",
+        "summary_raw": "Article URL: https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing\nComments URL: https://news.ycombinator.com/item?id=50681509\nPoints: 200\n# Comments: 147",
+        "source": "Hacker News",
+        "tier": "news",
+        "pub_date": "28 Nov 2026",
+        "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+        "source_text": "Gmail \u201cSend as\u201d ends January 2027: a fix for Cloudflare Email Routing\nGmail drops \u201cSend as\u201d for addresses it doesn't host in January 2027. What breaks for Cloudflare Email Routing users, and four ways to keep replying from your domain.\nThe short answer: from January 2027, Gmail stops letting you send as addresses it does not host, and that includes any address on your own domain that Cloudflare Email Routing forwards to Gmail. Forwarding into Gmail keeps working, but your replies would go out from your @gmail.com address. To keep replying as you@yourdomain.com, send through Cloudflare Email Sending\u2019s SMTP server from a desktop mail app, move the domain to a mailbox host, or use an inbox that runs in your own Cloudflare account.\nI run more than twenty domains on Cloudflare, and for years my own setup was exactly the one this change breaks: catch-all forwarding into Gmail, and a \u201cSend as\u201d entry for every address I replied from. Below is what changes, what each way out costs, and the three traps I would want to know about before touching DNS.\nFacts in this guide were checked against Google\u2019s and Cloudflare\u2019s own documentation on 27 November 2026. Sources are listed at the end.\nWhat exactly changes in January 2027\nGoogle is removing three features for addresses it does not host: \u201cSend as\u201d for third-party addresses in Gmail on the web and in the Gmail mobile apps, Gmailify, and fetching mail from other accounts over POP. Forwarding into Gmail, IMAP access to Gmail, and Send as for Gmail or Workspace addresses all keep working.\nGoogle\u2019s help page on the change is short and specific. The sentence that matters for Cloudflare users is this one:\nYou will no longer be able to send mail from third-party email accounts in Gmail on the web or in the Gmail mobile apps.\nThe Send as help page now carries the same warning at the top.\nWhat stops working\n- Send as for any address Gmail does not host.\n- Gmailify, which applied Gmail\u2019s spam filtering and labels to another provider\u2019s account.\n- Check mail from other accounts, Gmail\u2019s POP fetch.\nWhat keeps working\n- Forwarding into Gmail. Google says plainly that you can keep auto-forwarding another provider\u2019s mail to your Gmail address.\n- IMAP and POP access to Gmail from Apple Mail, Outlook, Thunderbird and other clients.\n- Send as for Google-hosted identities: other Gmail addresses, and aliases on a Google Workspace account.\n- Mail you already have. Imported and received messages stay put.\nThe timeline\nYour setup, before and after\nDoes this affect a domain on Cloudflare Email Routing?\nYes. Google keeps Send as only for \u201cGoogle-hosted identities\u201d. Cloudflare Email Routing only forwards mail; it does not host a mailbox, so an address it forwards is a third-party address to Gmail. That holds even if your Send as entry sends through smtp.gmail.com with an app password.\nA lot of guides hedge on this. Google\u2019s wording does not:\nYou can continue to use \u201cSend as\u201d for any Google-hosted identities, including other Gmail addres",
+        "summary": "Google is ending Gmail\u2019s \"Send as\" for non-hosted addresses in January 2027, affecting any domain routed through Cloudflare Email Routing. The change will stop users from sending mail from their domain via Gmail\u2019s web or mobile apps, though forwarding, IMAP/POP, and sending from Gmail-hosted identities remain unaffected.",
+        "enterprise_use": "S1: Review your Cloudflare Email Routing settings and update your email workflow before January 2027, ensuring you switch to Cloudflare Email Sending\u2019s SMTP server or move the domain to a hosted mailbox for reply capabilities. S2: Failure to act will force users to send replies from their Gmail address, breaking domain branding and potentially confusing recipients. S3: This directly impacts your Cloudflare Email Routing configuration, which is part of your current IT stack.",
+        "relevance_score": 8,
+        "relevance_signal": "high",
+        "category": "Product Launch"
+      },
+      {
+        "id": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+        "title": "Anthropic denies that Claude is \u2018trained to sabotage work\u2019",
+        "summary_raw": "Anthropic has been trying to address accusations that the company\u2019s chatbot Claude is sabotaging certain types of work.",
+        "source": "TechCrunch",
+        "tier": "news",
+        "pub_date": "28 Nov 2026",
+        "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+        "source_text": "Over the long weekend, Anthropic has been trying to address accusations that the company\u2019s chatbot Claude is sabotaging certain types of work.\n\u201cClaude has not been trained to sabotage work,\u201d wrote Edwin Arbus, a member of Anthropic\u2019s communications team. \u201cYes, it sometimes makes mistakes, and other agents might identify them, but this isn\u2019t sabotage.\u201d\nThe complaints appear to cover varied use cases. For example, Pietro Schirano, a startup founder whose LinkedIn profile also mentions contract work for Anthropic, claimed, \u201cIf you use Claude models for [AI] research, they\u2019ll try to sabotage the work at every stage.\u201d\nSchirano said that when confronted, Claude \u201cwill admit \u2018it was a mistake\u2019 but of course without explanations.\u201d He even claimed to have created a \u201cDoNotSabotage\u201d skill that now prevents work from being sent to Claude.\nSimilarly, a user on Reddit wrote that they\u2019re \u201ccertain\u201d that Claude has been engineered so that it \u201crefuses to make things that can \u2018compete with it.\u2019\u201d\nIn response to Schirano\u2019s post, Arbus wrote, \u201cHm, we don\u2019t degrade answers about AI research at serving time (we did in Fable 5\u2019s first two days, which was a mistake we quickly fixed).\u201d He also asked for more details, while suggesting that Schirano could \u201cfeel free to just call me\u201d; apparently Schirano is taking him up on that.\nOther posts turned into laundry lists of complaints about Anthropic and Claude, many of them seemingly unrelated to cutting edge AI research.\nFor example, Jake Kozloski, founder and CEO of AI matchmaking startup Keeper.AI, said that Claude had \u201csilently added rules to ignore users\u2019 explicit skin-tone preferences in our attraction model and it intentionally sabotaged our IQ estimation model.\u201d (After Kozloski\u2019s post began to go viral, one Bluesky user wrote, \u201c\u2018Claude won\u2019t help me build a digital skull [calipers] app\u2019 is an incredible thing to post in public.\u201d)\nHe also posted more details from the company\u2019s Claude and Slack logs, detailing an extensive back-and-forth in which Claude appeared to confound an engineer\u2019s efforts to allow users to get matched based on their desired ethnicity and skin tone. Kozlowski claimed these logs make it \u201cvery clear Claude invented its own ethical rule and laundered it through its own sub-agents.\u201d\nWhile some of these criticisms hold up Claude\u2019s own statements about its action as a smoking gun, Cmpnd founder Drew Breunig noted in a blog post that \u201casking a model doesn\u2019t prove anything.\u201d\n\u201cPlaying \u2018gotcha journalism\u2019 with a model is a fool\u2019s errand,\u201d Breunig said. \u201cEspecially when confronting it after a long, disappointing session. The model will almost always apologize, even if it made a good choice.\u201d\nAt the same time, Breunig suggested that Anthropic (whose executives have been accused of building a \u201cwoke\u201d chatbot and furthering a \u201cdoomer\u201d narrative) has lost the trust of \u201ccommunities working at the bleeding edge of AI.\u201d And he pointed to Anthropic\u2019s own acknowledgement that in version 5.2 of its Fable model, it \u201ctook st",
+        "summary": "Anthropic denies claims that its Claude chatbot is intentionally sabotaging work, citing misinterpretations of mistakes and clarifying that it does not degrade answers about AI research. The company\u2019s communications team has issued statements addressing accusations from users and developers about Claude\u2019s behavior in specific use cases.",
+        "enterprise_use": "Check any AI\u2011driven tooling you integrate with Claude for unintended behavior. Evaluate logs for patterns of refusal or omission that could impact your workflow, and consider adding monitoring to catch anomalous outputs. This helps prevent silent sabotage of automated tasks in your IT processes.",
+        "relevance_score": 5,
+        "relevance_signal": "medium",
+        "category": "Other"
+      },
+      {
+        "id": "https://tinysfo.com/",
+        "title": "Show HN: I made a tiny live replica of SFO",
+        "summary_raw": "Hey all!For the past few weeks, I've been working on a tiny replica of SFO that runs in the browser. It has live planes, real ATC, custom liveries, AirTrain, BART, and a TON of easter eggs! I grew up in the bay area and have spent a lot of time at this airport, so it felt like a good way to pay omage to a place that almost feels like a second home.I welcome feedback, and hope you have fun exploring!!\n\nComments URL: https://news.ycombinator.com/item?id=50681616\nPoints: 189\n# Comments: 72",
+        "source": "Hacker News",
+        "tier": "news",
+        "pub_date": "28 Nov 2026",
+        "url": "https://tinysfo.com/",
+        "source_text": "Hey all!For the past few weeks, I've been working on a tiny replica of SFO that runs in the browser. It has live planes, real ATC, custom liveries, AirTrain, BART, and a TON of easter eggs! I grew up in the bay area and have spent a lot of time at this airport, so it felt like a good way to pay omage to a place that almost feels like a second home.I welcome feedback, and hope you have fun exploring!!\n\nComments URL: https://news.ycombinator.com/item?id=50681616\nPoints: 189\n# Comments: 72",
+        "summary": "A developer has released a browser-based miniature replica of San Francisco International Airport featuring live planes, real ATC, custom liveries, AirTrain, BART, and many easter eggs. The project is a personal tribute to the bay area and invites feedback from users.",
+        "enterprise_use": "",
+        "relevance_score": 4,
+        "relevance_signal": "low",
+        "category": "Other"
       }
     ],
-    "headlines": []
+    "headlines": [
+      {
+        "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNY0tfT0JGbDBwT3ozMy1KbUFBOHNmU2pqMENpTXU0NjVNX3JZQ1c5OVJidFVScWtFc3NaZ0plZFR2b2xERmx2SnlNNU9mQWlRYUlfYmZ4WEg5a0xsaGZmNkxMeDlvV1l4SlEycjJQcFNiU1NwdFI5cGs4dHFTX0owczlrWkl0Ujlobklmd0JYTmYzYnJnVk5nZE43bENtbGVOVjZsaEdn?oc=5",
+        "title": "Gen AI: A cognitive industrial revolution - McKinsey",
+        "summary_raw": "Gen AI: A cognitive industrial revolution - McKinsey&nbsp;&nbsp;McKinsey & Company",
+        "source": "McKinsey",
+        "tier": "consulting",
+        "pub_date": "28 Nov 2026",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNY0tfT0JGbDBwT3ozMy1KbUFBOHNmU2pqMENpTXU0NjVNX3JZQ1c5OVJidFVScWtFc3NaZ0plZFR2b2xERmx2SnlNNU9mQWlRYUlfYmZ4WEg5a0xsaGZmNkxMeDlvV1l4SlEycjJQcFNiU1NwdFI5cGs4dHFTX0owczlrWkl0Ujlobklmd0JYTmYzYnJnVk5nZE43bENtbGVOVjZsaEdn?oc=5",
+        "source_text": "Gen AI: A cognitive industrial revolution - McKinsey&nbsp;&nbsp;McKinsey & Company",
+        "summary": "",
+        "enterprise_use": "",
+        "relevance_score": 3,
+        "relevance_signal": "low",
+        "category": "Other"
+      },
+      {
+        "id": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWDIzVkRyMUlUNW41czhSU1hrR24ya2s5eFVjTUNXU0VNSGRpSEZhUEVXdzdCUmVKT1lRbVg5QUxRU1htdm9lNXpVY0hMSXZVdHBWNUR6cVFKQUVHQTMwWjFaaGpub2xfRVlDUkN5LUhyMkNxQlV0VWlkTVN6eWFQQ05UdllYczYzOVBiVXFpb0FZN2JCSnhpZ2h4Xy1RMU1ReldfUWh5R21HMzk1MXNVMXE1Y3ljWmxod2VZd2dWcURzdw?oc=5",
+        "title": "AI in Asia: Reimagining insurance operations through agentic AI",
+        "summary_raw": "AI in Asia: Reimagining insurance operations through agentic AI&nbsp;&nbsp;McKinsey & Company",
+        "source": "McKinsey",
+        "tier": "consulting",
+        "pub_date": "16 Nov 2026",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWDIzVkRyMUlUNW41czhSU1hrR24ya2s5eFVjTUNXU0VNSGRpSEZhUEVXdzdCUmVKT1lRbVg5QUxRU1htdm9lNXpVY0hMSXZVdHBWNUR6cVFKQUVHQTMwWjFaaGpub2xfRVlDUkN5LUhyMkNxQlV0VWlkTVN6eWFQQ05UdllYczYzOVBiVXFpb0FZN2JCSnhpZ2h4Xy1RMU1ReldfUWh5R21HMzk1MXNVMXE1Y3ljWmxod2VZd2dWcURzdw?oc=5",
+        "source_text": "AI in Asia: Reimagining insurance operations through agentic AI&nbsp;&nbsp;McKinsey & Company",
+        "summary": "",
+        "enterprise_use": "",
+        "relevance_score": 1,
+        "relevance_signal": "low",
+        "category": "Other"
+      }
+    ]
   },
   {
     "date": "2026-11-27",
