@@ -5,14 +5,33 @@
     <link>https://agent-builder-daily.vercel.app</link>
     <description>Daily AI case studies and industry news for IT engineers and AI consultants.</description>
     <language>en-gb</language>
-    <lastBuildDate>Sun, 29 Nov 2026 23:58:03 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 19:18:02 +0000</lastBuildDate>
     <atom:link href="https://agent-builder-daily.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents</title>
-    <link>https://arxiv.org/abs/2611.31118v1</link>
-    <guid>https://arxiv.org/abs/2611.31118v1</guid>
-    <pubDate>Mon, 23 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;TideSand is a sandbox system that smartly shares CPU and memory across multiple large‑language‑model agents. It schedules tool calls, swaps out idle memory, and rolls back only when needed, giving up to 10× more throughput and up to 44% better call accuracy compared with simple reservation or overcommit approaches.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage cloud infrastructure, here is what to do: 1) evaluate whether your LLM workloads hit CPU or memory contention; 2) if so, test TideSand’s agent‑aware scheduling and speculative swapping on a small set of models; 3) integrate the sandbox layer before deploying agents to improve throughput and reliability.&lt;/p&gt;</description>
+    <title>ServeCast: Predicting LLM Serving Throughput and Latency Across Models from Microbenchmarks</title>
+    <link>https://arxiv.org/abs/2611.37708v1</link>
+    <guid>https://arxiv.org/abs/2611.37708v1</guid>
+    <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;ServeCast predicts LLM serving throughput and latency on GPUs using microbenchmarks, avoiding costly per‑model profiling. It models request phases with explicit parameters for the LLM and GPU and keeps timing coefficients calibrated from microbenchmarks, achieving a mean absolute percentage error of 6.4% for throughput, 11.9% for time to first token, and 7.5% for time per output token. The tool allows model transfer on the same GPU, keeping errors comparable to a widely used simulator but without re‑profiling.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage LLM deployments on AWS or Azure GPUs, here is what to do: 1) Run a small microbenchmark on your target GPU to calibrate ServeCast’s timing coefficients; 2) Use the calibrated model to predict throughput and latency for each LLM you plan to deploy; 3) If you switch to a different LLM, transfer the existing ServeCast model and keep the same coefficients, saving time on re‑profiling.&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>Compiling Agent Traces into Typed Workflows for Cheaper and Faster Execution of Recurring Tasks</title>
+    <link>https://arxiv.org/abs/2611.36322v1</link>
+    <guid>https://arxiv.org/abs/2611.36322v1</guid>
+    <pubDate>Thu, 26 Nov 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;LLM agents can perform many steps across applications, but running them for every repeat task is costly. The authors create a graph‑based workflow that only calls a model when needed, compiling from agent traces. The compiled workflows solved all test cases at 98 times lower cost and 76 times faster per run, paying back after 31 to 50 executions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage recurring cloud tasks, compile agent traces into a workflow graph: step 1, create the graph from successful traces; step 2, run the workflow engine instead of the full agent; step 3, monitor cost and speed gains. Our take: this can reduce model usage and speed up routine automation in your infrastructure.&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>A2Optimizer: Accelerating Time-to-Efficiency of LLM Serving with Agents</title>
+    <link>https://arxiv.org/abs/2611.36831v1</link>
+    <guid>https://arxiv.org/abs/2611.36831v1</guid>
+    <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;The research tackles the long‑standing problem of tuning large language model (LLM) serving setups for speed and efficiency. It introduces A2Optimizer, an agent‑based optimiser that pairs coding agents with A2Sim, a CPU‑based performance simulator, to replace most GPU benchmarking. The result is a significant drop in the time‑to‑efficiency compared with the traditional agent loop, allowing quicker deployment of new models on hardware.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage LLM serving, here is what to do:
+1. Replace the GPU‑heavy benchmarking step with A2Sim to evaluate most optimisation candidates on CPUs.
+2. Use A2Optimizer to run coding agents against the simulator.
+3. Reserve GPU validation only for the final few high‑confidence candidates, cutting overall optimisation time.&lt;/p&gt;</description>
     <category>Case Study</category>
   </item>
   <item>
@@ -33,6 +52,14 @@
     <category>Case Study</category>
   </item>
   <item>
+    <title>Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks</title>
+    <link>https://arxiv.org/abs/2611.37917v1</link>
+    <guid>https://arxiv.org/abs/2611.37917v1</guid>
+    <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;The paper shows that training LLMs with ‘honeypot’ responses—outputs that are flagged as harmful but are actually harmless—reduces the real‑world impact and frequency of harmful failures. This approach improves overall safety by shaping how models fail under attack.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; Not directly applicable to IT infrastructure work&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
     <title>Put the World Back: Timestamps Matter in Time Series Reasoning</title>
     <link>https://arxiv.org/abs/2611.34848v1</link>
     <guid>https://arxiv.org/abs/2611.34848v1</guid>
@@ -50,51 +77,43 @@
     <category>Case Study</category>
   </item>
   <item>
-    <title>TowerBridge: Bridging the Dual-Encoder Modality Gap via Weight-Space Programming</title>
-    <link>https://arxiv.org/abs/2611.31233v1</link>
-    <guid>https://arxiv.org/abs/2611.31233v1</guid>
-    <pubDate>Mon, 23 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;The paper solves the problem of a modality gap that hurts image-text retrieval in CLIP-style models. Researchers built TowerBridge, a quick, model-agnostic recipe that tweaks weights from a paired statistic to close the gap without hurting retrieval. It improves COCO test retrieval by 16.8 RSUM and Flickr30k test retrieval by 6.6 on average across all 21 evaluated CLIP checkpoints, and leaves the architecture and inference cost unchanged.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage dual-encoder models, use TowerBridge: step 1 - compute the paired statistic from 25,000 labelled pairs; step 2 - apply the closed-form weight edits to your encoder weights; step 3 - test retrieval and hubness - you should see a boost without extra inference cost.&lt;/p&gt;</description>
-    <category>Case Study</category>
-  </item>
-  <item>
-    <title>[News] Google Antigravity ACP using &quot;custom-agent&quot; consumes 4x quota per token</title>
-    <link>https://github.com/google-antigravity/antigravity-cli/issues/1890</link>
-    <guid>https://github.com/google-antigravity/antigravity-cli/issues/1890</guid>
-    <pubDate>Sun, 29 Nov 2026 23:58:03 +0000</pubDate>
-    <description>&lt;p&gt;Google Antigravity CLI version 1.5.17 introduces a 4× quota consumption for custom agents when using Gemini Models. Our take: this increase could significantly impact cost estimates for teams running custom agents through the agy CLI.&lt;/p&gt;</description>
+    <title>[News] Netomi unlocks the agentic web for the enterprise</title>
+    <link>https://openai.com/business/customer-stories/netomi-2026</link>
+    <guid>https://openai.com/business/customer-stories/netomi-2026</guid>
+    <pubDate>Mon, 30 Nov 2026 19:18:02 +0000</pubDate>
+    <description>&lt;p&gt;Netomi has launched its Agentic Digital Experience Studio, integrating OpenAI’s frontier intelligence to dynamically shape customer journeys across websites and apps in real time. The studio combines stream-based agentic systems, graph-structured digital world models, and primed reasoning to enable enterprises to apply collective judgment at scale.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] How to cut the cost of running AI agents by reserving frontier models for tasks that require judgment</title>
-    <link>https://venturebeat.com/orchestration/how-to-cut-the-cost-of-running-ai-agents-by-reserving-frontier-models-for-tasks-that-require-judgment</link>
-    <guid>https://venturebeat.com/orchestration/how-to-cut-the-cost-of-running-ai-agents-by-reserving-frontier-models-for-tasks-that-require-judgment</guid>
-    <pubDate>Sun, 29 Nov 2026 23:58:03 +0000</pubDate>
-    <description>&lt;p&gt;A new technique for reducing AI agent costs involves reserving high‑cost frontier models only for tasks that truly need them, while lighter models handle the rest of the agent loop. This approach can lower spending on repeated prompt re‑sending and other overheads.&lt;/p&gt;</description>
+    <title>[News] Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</title>
+    <link>https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</link>
+    <guid>https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</guid>
+    <pubDate>Mon, 30 Nov 2026 19:18:02 +0000</pubDate>
+    <description>&lt;p&gt;IBM’s Docling team released Granite Docling V2, a compact vision-language model that converts entire pages into structured documents while preserving layout, tables, formulas, and reading order. The 2B and 500M variants offer high accuracy and speed, with optional Flash versions for even faster processing, all available under Apache 2.0 and integrable via Hugging Face Transformers and Docling.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Your family should have a shared two-factor authentication code</title>
-    <link>https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/</link>
-    <guid>https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/</guid>
-    <pubDate>Sun, 29 Nov 2026 23:58:03 +0000</pubDate>
-    <description>&lt;p&gt;S1: The article argues that families should use a shared two-factor authentication (2FA) code to simplify login processes. Our take: while this approach may ease convenience, it introduces a single point of failure and weakens individual security controls.&lt;/p&gt;</description>
+    <title>[News] Nvidia tightens chip controls with new hires and tracking requirements</title>
+    <link>https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/</link>
+    <guid>https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/</guid>
+    <pubDate>Mon, 30 Nov 2026 19:18:02 +0000</pubDate>
+    <description>&lt;p&gt;Nvidia has introduced new C‑suite positions and mandated that all non‑U.S. neocloud customers deploy its Fleet Intelligence software to monitor GPU activity. The move aims to enhance export‑control compliance and prevent smuggling of high‑performance GPUs to restricted countries.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Whatever you do with AI, don’t use it to secretly record your dates</title>
-    <link>https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/</link>
-    <guid>https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/</guid>
-    <pubDate>Sun, 29 Nov 2026 23:58:03 +0000</pubDate>
-    <description>&lt;p&gt;A hedge fund manager used the AI transcription app Granola to secretly record dates and then fed the transcripts to Anthropic’s Claude for post-date analysis. The story highlights privacy concerns and the potential backlash from AI‑driven behavior coaching.&lt;/p&gt;</description>
+    <title>[News] Smart Biz iT builds a cyber coach for small businesses with dots</title>
+    <link>https://openai.com/business/customer-stories/smart-biz-it-dots</link>
+    <guid>https://openai.com/business/customer-stories/smart-biz-it-dots</guid>
+    <pubDate>Mon, 30 Nov 2026 19:18:02 +0000</pubDate>
+    <description>&lt;p&gt;Smart Biz iT has launched SecuriNav, a cyber coach powered by ChatGPT Business Premium and its dot technology to help small businesses prioritize security tasks. The tool automatically filters noise, organizes follow‑ups, and identifies issues like payment flow bugs before launch.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Google account banned due to Gemini usage</title>
-    <link>https://twitter.com/complex_maths/status/2126864616538165581</link>
-    <guid>https://twitter.com/complex_maths/status/2126864616538165581</guid>
-    <pubDate>Sun, 29 Nov 2026 23:58:03 +0000</pubDate>
-    <description>&lt;p&gt;A Gmail user was banned after using Gemini, raising concerns about the impact of AI usage on Google accounts and family sharing. Our take: this incident highlights the need for clearer policies and less aggressive detection to avoid false positives that could disrupt daily operations.&lt;/p&gt;</description>
+    <title>[News] Google backtracks on controversial AI training policy</title>
+    <link>https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/</link>
+    <guid>https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/</guid>
+    <pubDate>Mon, 30 Nov 2026 19:18:02 +0000</pubDate>
+    <description>&lt;p&gt;Google announced it will no longer use users’ search history to train its AI models, allowing users to keep their history while opting out of future training. This change follows criticism and a potential legal investigation into data usage for generative AI.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   </channel>
