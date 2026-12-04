@@ -5,7 +5,7 @@
     <link>https://agent-builder-daily.vercel.app</link>
     <description>Daily AI case studies and industry news for IT engineers and AI consultants.</description>
     <language>en-gb</language>
-    <lastBuildDate>Thu, 03 Dec 2026 07:01:27 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 07:12:33 +0000</lastBuildDate>
     <atom:link href="https://agent-builder-daily.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>ServeCast: Predicting LLM Serving Throughput and Latency Across Models from Microbenchmarks</title>
@@ -35,20 +35,46 @@
     <category>Case Study</category>
   </item>
   <item>
-    <title>Make the Adversary Spend More: Stateful Deception as a Cost-Exchange Primitive for AI-Era Cyber Defense</title>
-    <link>https://arxiv.org/abs/2611.34770v1</link>
-    <guid>https://arxiv.org/abs/2611.34770v1</guid>
-    <pubDate>Wed, 25 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;This research shows that using a persistent state‑based deception system, powered by a local language model, can force attackers to spend more time and resources while keeping defender cost lower. They built an SSH honeypot that keeps each attacker’s view consistent with their past actions and measured a 63 % reduction in defender effort compared to a basic LLM decoy. It is directly relevant to IT infrastructure managers looking to improve cost‑effective deception.
-&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage SSH or similar services, integrate a persistent state honeypot: 1) set up Cowrie with a local LLM; 2) configure the LLM to only render state, not store it; 3) monitor and adjust Deception Exchange Rate to keep defender costs under 63 % of a basic decoy.&lt;/p&gt;</description>
+    <title>Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs</title>
+    <link>https://arxiv.org/abs/2612.06243v1</link>
+    <guid>https://arxiv.org/abs/2612.06243v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;Watermarking LLM output can reduce the accuracy of uncertainty‑quantification tools that detect hallucinations, with AUROC dropping 0.05–0.09 for token‑probability scorers and 0.10–0.15 for self‑consistency scorers. The authors built a black‑box technique called echoed‑salt generation that restores self‑consistency AUROC to within 0.01 of unwatermarked sampling and recovers most lost performance on commercial models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage LLM‑based services that use watermarking, test echoed‑salt generation: step 1 – prepend a unique random string to each sampled response; step 2 – remove the string before computing self‑consistency scores; step 3 – monitor AUROC to confirm recovery. This flags a risk: if your org uses watermark keys like SynthID or GumbelSoft, check that UQ methods still perform; if not, apply echoed‑salt generation.&lt;/p&gt;</description>
     <category>Case Study</category>
   </item>
   <item>
-    <title>LLM-Assisted Software Migration: from Module-Level Transformation to Repository-Level Integration</title>
-    <link>https://arxiv.org/abs/2611.29942v1</link>
-    <guid>https://arxiv.org/abs/2611.29942v1</guid>
-    <pubDate>Mon, 23 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;The study reviews how large language models (LLMs) can be used to move whole software projects from one language or framework to another, showing that while module‑level changes work well, full repository migration still struggles with build reliability, behaviour testing, and non‑functional properties. They built a taxonomy of migration approaches, analysed 96 papers, and identified gaps in requirements support, agent coordination, and cost‑benefit assessment. This research is relevant: it highlights practical risks and offers a framework for planning LLM‑driven migrations.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage cloud infrastructure, use the taxonomy to map your migration stages: 1) catalogue modules needing change, 2) choose an agent type (agentless, single or multi‑agent) that matches your build pipeline, 3) integrate environment feedback loops to catch runtime behaviour gaps before full deployment.&lt;/p&gt;</description>
+    <title>SAFE-IR: Evidence-Constrained Authorization for Agentic Incident Recovery</title>
+    <link>https://arxiv.org/abs/2612.05996v1</link>
+    <guid>https://arxiv.org/abs/2612.05996v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;SAFE‑IR is an open‑source Java and Spring Boot prototype that separates remediation proposals from an Evidence‑Constrained Remediation Authorization (ECRA) gate. It uses a rule‑based or locally hosted Ollama proposer and lets the gate allow, deny, or hold a proposal based on telemetry, symptom corroboration, and risk. In a live fault‑injection test, both ungated and ECRA‑gated setups restored service in 3 of 5 scenarios, with ECRA denying uncorroborated restarts in two latency cases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage containerised services, test ECRA by replaying proposals and using external HTTP health probes; check that the gate denies uncorroborated restart actions in latency scenarios.&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>FireAnt: Efficient on-device agentic phone control</title>
+    <link>https://arxiv.org/abs/2612.06285v1</link>
+    <guid>https://arxiv.org/abs/2612.06285v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;FireAnt solves the problem of inefficient on‑device phone control by treating efficiency as an end‑to‑end property of the agent and environment. It builds an API‑first framework that mocks target apps as lightweight FastAPI servers, letting the agent plan and act over structured APIs instead of pixels, with a Portable Action Layer that bridges the mock and real devices. The resulting policy outperforms GUI‑grounded baselines on MobileWorld and MobileGym++ in success rate versus efficiency, and runs within on‑device memory and latency limits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; Not directly applicable to IT infrastructure work&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery</title>
+    <link>https://arxiv.org/abs/2612.06134v1</link>
+    <guid>https://arxiv.org/abs/2612.06134v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;The paper presents StageGate-RSI, a method for improving autonomous vulnerability discovery agents that use large language models. It builds a two‑stage framework with zero‑leakage benchmarks and a statistically gated recursive self‑improvement loop, achieving higher post‑fix specificity and overall accuracy. The result is a 2.26 percentage‑point search gain and a 1.83 point validation gain, improving specificity by 6.67 points.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; Not directly applicable to IT infrastructure work&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents</title>
+    <link>https://arxiv.org/abs/2612.06137v1</link>
+    <guid>https://arxiv.org/abs/2612.06137v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;PrismGuard is a runtime protection framework that uses structured risk signals instead of single verdicts to guard tool‑using agents. It builds a State Tracker to separate task intent and execution environment, and a Signal Guard that scores legal answer options in one forward pass, achieving up to 91.02% F1 and cutting false positives by up to 22.95 percentage points on benchmark tests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage LLM‑based agents in the cloud, here is what to do:
+1. Integrate PrismGuard’s State Tracker to log task intent and execution environment separately.
+2. Deploy the Signal Guard with your existing LLM (e.g., Qwen3.6) to score responses before execution.
+3. Tune blocking strictness via the deterministic rules and add domain‑specific questions if new risks appear.&lt;/p&gt;</description>
     <category>Case Study</category>
   </item>
   <item>
@@ -60,60 +86,43 @@
     <category>Case Study</category>
   </item>
   <item>
-    <title>Put the World Back: Timestamps Matter in Time Series Reasoning</title>
-    <link>https://arxiv.org/abs/2611.34848v1</link>
-    <guid>https://arxiv.org/abs/2611.34848v1</guid>
-    <pubDate>Wed, 25 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;The study shows that large language models can give the illusion of using timestamps for time‑series reasoning when inputs are pre‑aligned and ordered, but they often rely on shortcuts instead of true timestamp grounding. By redefining time‑series tasks as world‑to‑series projections, the authors created a diagnostic protocol that can distinguish genuine timestamp use from correlational shortcuts. Their experiments on 310 questions revealed that models can maintain high accuracy even when timestamps are removed or replaced, unless event‑series alignment is deliberately disrupted.
-&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; Not directly applicable to IT infrastructure work.&lt;/p&gt;</description>
-    <category>Case Study</category>
-  </item>
-  <item>
-    <title>PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank</title>
-    <link>https://arxiv.org/abs/2611.34785v1</link>
-    <guid>https://arxiv.org/abs/2611.34785v1</guid>
-    <pubDate>Wed, 25 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;PersonaFactory builds a pipeline that creates a huge synthetic persona bank and augments training dialogues with user personas to improve style and intent preservation in LLMs. The system produces 740,000 detailed personas and 1.24 million persona‑styled conversations across 85 languages, and shows that these enriched data help models match user style without losing intent. It is not directly relevant to managing cloud infrastructure.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; Not directly applicable to IT infrastructure work&lt;/p&gt;</description>
-    <category>Case Study</category>
-  </item>
-  <item>
-    <title>[News] Joint statement on transition to post-quantum cryptography</title>
-    <link>https://www.anthropic.com/news/joint-statement-post-quantum-cryptography</link>
-    <guid>https://www.anthropic.com/news/joint-statement-post-quantum-cryptography</guid>
-    <pubDate>Thu, 03 Dec 2026 07:01:27 +0000</pubDate>
-    <description>&lt;p&gt;Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a joint statement supporting U.S. government guidance to transition to NIST Post-Quantum Cryptography standards. The companies urge organizations to accelerate migration to these algorithms as soon as possible.&lt;/p&gt;</description>
+    <title>[News] Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate</title>
+    <link>https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/</link>
+    <guid>https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/</guid>
+    <pubDate>Fri, 04 Dec 2026 07:12:33 +0000</pubDate>
+    <description>&lt;p&gt;Nvidia CEO Jensen Huang faced intense Senate scrutiny over potential chip diversion to China, with evidence of Blackwell chips found in a Megaspeed-linked facility and the company admitting smuggling incidents. Nvidia announced it will bolster controls with new compliance roles, a board oversight committee, and Fleet Intelligence technology to trace chip flows.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Introducing Gemini 4 Live &amp; Gemini 4 Live Translate</title>
-    <link>https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/</link>
-    <guid>https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/</guid>
-    <pubDate>Thu, 03 Dec 2026 07:01:27 +0000</pubDate>
-    <description>&lt;p&gt;Google DeepMind has launched Gemini 4 Live and Gemini 4 Live Translate, offering real‑time voice and translation services with significantly reduced latency and enhanced reasoning. These models are now available in Google AI Studio, the Gemini Live API, Google Translate, and Google Meet, and will soon appear in Gemini for business and intelligent eyewear.&lt;/p&gt;</description>
+    <title>[News] Intuit and OpenAI build NightFalcon to secure complex workflows</title>
+    <link>https://openai.com/business/customer-stories/intuit</link>
+    <guid>https://openai.com/business/customer-stories/intuit</guid>
+    <pubDate>Fri, 04 Dec 2026 07:12:33 +0000</pubDate>
+    <description>&lt;p&gt;Intuit and OpenAI have launched NightFalcon, an AI‑powered security review system that scans complex business workflows across multiple services and repositories to identify authorization gaps, excessive permissions, and missing authentication. The system delivers findings tied to business impact, enabling engineers to validate and remediate vulnerabilities more efficiently.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] NSA cites AI discoveries in encryption warning — and a cryptographer says the threat may not require quantum computers</title>
-    <link>https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers</link>
-    <guid>https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers</guid>
-    <pubDate>Thu, 03 Dec 2026 07:01:27 +0000</pubDate>
-    <description>&lt;p&gt;The National Security Agency warned owners, operators and vendors of national security systems to accelerate their transition to post‑quantum cryptography. Our take: this signals a looming shift that could force updates to encryption protocols across the IT stack, potentially exposing existing systems to new attack vectors if delayed.&lt;/p&gt;</description>
+    <title>[News] Pillsbury is rethinking access to its collective legal knowledge</title>
+    <link>https://openai.com/business/customer-stories/pillsbury</link>
+    <guid>https://openai.com/business/customer-stories/pillsbury</guid>
+    <pubDate>Fri, 04 Dec 2026 07:12:33 +0000</pubDate>
+    <description>&lt;p&gt;Pillsbury Winthrop Shaw Pittman LLP is leveraging ChatGPT Enterprise to surface prior legal work and compare provisions across past M&amp;amp;A deals, aiming to give lawyers quicker, evidence‑based access to the firm’s collective knowledge. Chief AI Officer Oz Benamram emphasizes that AI should augment judgment by anchoring answers in sourced context rather than replace human expertise.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Perplexity caught an autonomous AI hacker trying to steal tokens</title>
-    <link>https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/</link>
-    <guid>https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/</guid>
-    <pubDate>Thu, 03 Dec 2026 07:01:27 +0000</pubDate>
-    <description>&lt;p&gt;Perplexity faced an AI‑powered cyberattack in early November, using the open‑source harness Cairn to attempt privilege escalation and target its Amazon Bedrock account. The company identified a publicly exposed command‑and‑control server, gaining a comprehensive view of the campaign before fending it off.&lt;/p&gt;</description>
+    <title>[News] We tested 9 frontier AI models on real-world debugging: Gemini 4 Neon leads, Amazon Ergo undercuts Qwen by 6.5x, and every model missed the same trap</title>
+    <link>https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap</link>
+    <guid>https://venturebeat.com/technology/we-tested-9-frontier-ai-models-on-real-world-debugging-gemini-4-neon-leads-amazon-ergo-undercuts-qwen-by-6-5x-and-every-model-missed-the-same-trap</guid>
+    <pubDate>Fri, 04 Dec 2026 07:12:33 +0000</pubDate>
+    <description>&lt;p&gt;We tested nine frontier AI models on real‑world debugging tasks. The study found Gemini 4 Neon topped the leaderboard, Amazon Ergo 1.0 outperformed Qwen by 6.5×, yet all models fell into the same debugging trap.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Fabrix extends its Governed AgentOps Platform from Agents for Ops to Ops for Agents</title>
-    <link>https://venturebeat.com/orchestration/fabrix-extends-its-governed-agentops-platform-from-agents-for-ops-to-ops-for-agents</link>
-    <guid>https://venturebeat.com/orchestration/fabrix-extends-its-governed-agentops-platform-from-agents-for-ops-to-ops-for-agents</guid>
-    <pubDate>Thu, 03 Dec 2026 07:01:27 +0000</pubDate>
-    <description>&lt;p&gt;Fabrix.ai has announced an extension to its Governed AgentOps Platform, shifting its focus from Agents for Ops to Ops for Agents. This move aims to enhance the platform’s capabilities in automating and governing operational tasks through AI-driven agents.&lt;/p&gt;</description>
+    <title>[News] OpenAI Is Struggling to Raise Capital: &quot;Air has come out of the bubble&quot;</title>
+    <link>https://futurism.com/artificial-intelligence/openai-financial-trouble</link>
+    <guid>https://futurism.com/artificial-intelligence/openai-financial-trouble</guid>
+    <pubDate>Fri, 04 Dec 2026 07:12:33 +0000</pubDate>
+    <description>&lt;p&gt;OpenAI is struggling to close a $20 billion funding round after reducing its original target from $30 billion, amid investor concerns over its financial transparency and high operating losses. The company’s fundraising woes contrast sharply with Anthropic’s record $81 billion IPO, highlighting a widening gap in enterprise AI market traction.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   </channel>
