@@ -5,24 +5,8 @@
     <link>https://agent-builder-daily.vercel.app</link>
     <description>Daily AI case studies and industry news for IT engineers and AI consultants.</description>
     <language>en-gb</language>
-    <lastBuildDate>Fri, 04 Dec 2026 09:51:07 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:57:32 +0000</lastBuildDate>
     <atom:link href="https://agent-builder-daily.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
-  <item>
-    <title>ServeCast: Predicting LLM Serving Throughput and Latency Across Models from Microbenchmarks</title>
-    <link>https://arxiv.org/abs/2611.37708v1</link>
-    <guid>https://arxiv.org/abs/2611.37708v1</guid>
-    <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;ServeCast predicts LLM serving throughput and latency on GPUs using microbenchmarks, avoiding costly per‑model profiling. It models request phases with explicit parameters for the LLM and GPU and keeps timing coefficients calibrated from microbenchmarks, achieving a mean absolute percentage error of 6.4% for throughput, 11.9% for time to first token, and 7.5% for time per output token. The tool allows model transfer on the same GPU, keeping errors comparable to a widely used simulator but without re‑profiling.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage LLM deployments on AWS or Azure GPUs, here is what to do: 1) Run a small microbenchmark on your target GPU to calibrate ServeCast’s timing coefficients; 2) Use the calibrated model to predict throughput and latency for each LLM you plan to deploy; 3) If you switch to a different LLM, transfer the existing ServeCast model and keep the same coefficients, saving time on re‑profiling.&lt;/p&gt;</description>
-    <category>Case Study</category>
-  </item>
-  <item>
-    <title>Compiling Agent Traces into Typed Workflows for Cheaper and Faster Execution of Recurring Tasks</title>
-    <link>https://arxiv.org/abs/2611.36322v1</link>
-    <guid>https://arxiv.org/abs/2611.36322v1</guid>
-    <pubDate>Thu, 26 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;LLM agents can perform many steps across applications, but running them for every repeat task is costly. The authors create a graph‑based workflow that only calls a model when needed, compiling from agent traces. The compiled workflows solved all test cases at 98 times lower cost and 76 times faster per run, paying back after 31 to 50 executions.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage recurring cloud tasks, compile agent traces into a workflow graph: step 1, create the graph from successful traces; step 2, run the workflow engine instead of the full agent; step 3, monitor cost and speed gains. Our take: this can reduce model usage and speed up routine automation in your infrastructure.&lt;/p&gt;</description>
-    <category>Case Study</category>
-  </item>
   <item>
     <title>SHARK: A Sequential Head for Agentic Roadmaps over Evolving ToolKits</title>
     <link>https://arxiv.org/abs/2612.05225v1</link>
@@ -32,22 +16,54 @@
     <category>Case Study</category>
   </item>
   <item>
-    <title>A2Optimizer: Accelerating Time-to-Efficiency of LLM Serving with Agents</title>
-    <link>https://arxiv.org/abs/2611.36831v1</link>
-    <guid>https://arxiv.org/abs/2611.36831v1</guid>
-    <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;The research tackles the long‑standing problem of tuning large language model (LLM) serving setups for speed and efficiency. It introduces A2Optimizer, an agent‑based optimiser that pairs coding agents with A2Sim, a CPU‑based performance simulator, to replace most GPU benchmarking. The result is a significant drop in the time‑to‑efficiency compared with the traditional agent loop, allowing quicker deployment of new models on hardware.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage LLM serving, here is what to do:
-1. Replace the GPU‑heavy benchmarking step with A2Sim to evaluate most optimisation candidates on CPUs.
-2. Use A2Optimizer to run coding agents against the simulator.
-3. Reserve GPU validation only for the final few high‑confidence candidates, cutting overall optimisation time.&lt;/p&gt;</description>
-    <category>Case Study</category>
-  </item>
-  <item>
     <title>Are They Really Multi-Agent? Architectures, Claims, and Containers in LangGraph Systems</title>
     <link>https://arxiv.org/abs/2612.05071v1</link>
     <guid>https://arxiv.org/abs/2612.05071v1</guid>
     <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
     <description>&lt;p&gt;This study analysed 443 open‑source LangGraph systems that ship deployment artifacts to uncover gaps between claimed and actual multi‑agent architectures. It found that 67.3 % are single‑agent or fixed workflows, 40.7 % overstate agent multiplicity, only three systems give an agent its own container, and multi‑agent setups are more prone to run model‑generated code without isolation. Our take: the results highlight a mismatch between advertised capabilities and real deployments, which can affect reliability and security.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage LangGraph deployments, check that each logical agent is assigned its own container and that any model‑generated code is executed in a sandboxed environment to avoid unintended execution. This flags a risk: systems claiming multi‑agent architecture but lacking separate containers are more likely to run code without isolation, potentially exposing your cloud environment to vulnerabilities. Ensure your deployment pipeline includes containerisation checks and code‑execution isolation before rolling out multi‑agent workloads.&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs</title>
+    <link>https://arxiv.org/abs/2612.06243v1</link>
+    <guid>https://arxiv.org/abs/2612.06243v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;Watermarking LLM output can reduce the accuracy of uncertainty‑quantification tools that detect hallucinations, with AUROC dropping 0.05–0.09 for token‑probability scorers and 0.10–0.15 for self‑consistency scorers. The authors built a black‑box technique called echoed‑salt generation that restores self‑consistency AUROC to within 0.01 of unwatermarked sampling and recovers most lost performance on commercial models.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage LLM‑based services that use watermarking, test echoed‑salt generation: step 1 – prepend a unique random string to each sampled response; step 2 – remove the string before computing self‑consistency scores; step 3 – monitor AUROC to confirm recovery. This flags a risk: if your org uses watermark keys like SynthID or GumbelSoft, check that UQ methods still perform; if not, apply echoed‑salt generation.&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>SAFE-IR: Evidence-Constrained Authorization for Agentic Incident Recovery</title>
+    <link>https://arxiv.org/abs/2612.05996v1</link>
+    <guid>https://arxiv.org/abs/2612.05996v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;SAFE‑IR is an open‑source Java and Spring Boot prototype that separates remediation proposals from an Evidence‑Constrained Remediation Authorization (ECRA) gate. It uses a rule‑based or locally hosted Ollama proposer and lets the gate allow, deny, or hold a proposal based on telemetry, symptom corroboration, and risk. In a live fault‑injection test, both ungated and ECRA‑gated setups restored service in 3 of 5 scenarios, with ECRA denying uncorroborated restarts in two latency cases.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage containerised services, test ECRA by replaying proposals and using external HTTP health probes; check that the gate denies uncorroborated restart actions in latency scenarios.&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>FireAnt: Efficient on-device agentic phone control</title>
+    <link>https://arxiv.org/abs/2612.06285v1</link>
+    <guid>https://arxiv.org/abs/2612.06285v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;FireAnt solves the problem of inefficient on‑device phone control by treating efficiency as an end‑to‑end property of the agent and environment. It builds an API‑first framework that mocks target apps as lightweight FastAPI servers, letting the agent plan and act over structured APIs instead of pixels, with a Portable Action Layer that bridges the mock and real devices. The resulting policy outperforms GUI‑grounded baselines on MobileWorld and MobileGym++ in success rate versus efficiency, and runs within on‑device memory and latency limits.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; Not directly applicable to IT infrastructure work&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery</title>
+    <link>https://arxiv.org/abs/2612.06134v1</link>
+    <guid>https://arxiv.org/abs/2612.06134v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;The paper presents StageGate-RSI, a method for improving autonomous vulnerability discovery agents that use large language models. It builds a two‑stage framework with zero‑leakage benchmarks and a statistically gated recursive self‑improvement loop, achieving higher post‑fix specificity and overall accuracy. The result is a 2.26 percentage‑point search gain and a 1.83 point validation gain, improving specificity by 6.67 points.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; Not directly applicable to IT infrastructure work&lt;/p&gt;</description>
+    <category>Case Study</category>
+  </item>
+  <item>
+    <title>Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents</title>
+    <link>https://arxiv.org/abs/2612.06137v1</link>
+    <guid>https://arxiv.org/abs/2612.06137v1</guid>
+    <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+    <description>&lt;p&gt;PrismGuard is a runtime protection framework that uses structured risk signals instead of single verdicts to guard tool‑using agents. It builds a State Tracker to separate task intent and execution environment, and a Signal Guard that scores legal answer options in one forward pass, achieving up to 91.02% F1 and cutting false positives by up to 22.95 percentage points on benchmark tests.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; If you manage LLM‑based agents in the cloud, here is what to do:
+1. Integrate PrismGuard’s State Tracker to log task intent and execution environment separately.
+2. Deploy the Signal Guard with your existing LLM (e.g., Qwen3.6) to score responses before execution.
+3. Tune blocking strictness via the deterministic rules and add domain‑specific questions if new risks appear.&lt;/p&gt;</description>
     <category>Case Study</category>
   </item>
   <item>
@@ -68,14 +84,6 @@
     <category>Case Study</category>
   </item>
   <item>
-    <title>Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks</title>
-    <link>https://arxiv.org/abs/2611.37917v1</link>
-    <guid>https://arxiv.org/abs/2611.37917v1</guid>
-    <pubDate>Fri, 27 Nov 2026 07:00:00 +0000</pubDate>
-    <description>&lt;p&gt;The paper shows that training LLMs with ‘honeypot’ responses—outputs that are flagged as harmful but are actually harmless—reduces the real‑world impact and frequency of harmful failures. This approach improves overall safety by shaping how models fail under attack.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;IT Breakdown:&lt;/strong&gt; Not directly applicable to IT infrastructure work&lt;/p&gt;</description>
-    <category>Case Study</category>
-  </item>
-  <item>
     <title>AgenticRei:A Holistic Security Framework for Agentic AI Systems</title>
     <link>https://arxiv.org/abs/2612.04095v1</link>
     <guid>https://arxiv.org/abs/2612.04095v1</guid>
@@ -84,43 +92,43 @@
     <category>Case Study</category>
   </item>
   <item>
-    <title>[News] Jensen Huang’s Story Keeps Changing</title>
-    <link>https://www.wired.com/story/jensen-huangs-story-keeps-changing/</link>
-    <guid>https://www.wired.com/story/jensen-huangs-story-keeps-changing/</guid>
-    <pubDate>Fri, 04 Dec 2026 09:51:07 +0000</pubDate>
-    <description>&lt;p&gt;Nvidia CEO Jensen Huang testified before the Senate Banking Committee on export control compliance and its impact on the Singapore-based data center firm Megaspeed. The hearing highlighted Nvidia’s handling of U.S. Commerce Department investigations and its broader national security responsibilities.&lt;/p&gt;</description>
+    <title>[News] Expanding AI access for California’s public servants</title>
+    <link>https://openai.com/index/expanding-ai-access-california-government</link>
+    <guid>https://openai.com/index/expanding-ai-access-california-government</guid>
+    <pubDate>Sat, 05 Dec 2026 00:57:32 +0000</pubDate>
+    <description>&lt;p&gt;OpenAI has signed a statewide agreement with California, making ChatGPT Enterprise available to state and local government employees without a monthly platform fee and offering a 50% usage discount. The move aims to reduce administrative workloads and improve public service delivery across California’s nearly 40 million residents.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Joint statement on transition to post-quantum cryptography</title>
-    <link>https://openai.com/index/joint-statement-post-quantum-cryptography</link>
-    <guid>https://openai.com/index/joint-statement-post-quantum-cryptography</guid>
-    <pubDate>Fri, 04 Dec 2026 09:51:07 +0000</pubDate>
-    <description>&lt;p&gt;OpenAI issued a joint statement urging organizations to adopt NIST’s Post-Quantum Cryptography standards and accelerate the transition as soon as possible. The company is working to help governments and enterprises implement these changes across the internet.&lt;/p&gt;</description>
+    <title>[News] Commitment tuning: Training reasoning models without annotated rationales</title>
+    <link>https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/</link>
+    <guid>https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/</guid>
+    <pubDate>Sat, 05 Dec 2026 00:57:32 +0000</pubDate>
+    <description>&lt;p&gt;Google AI releases commitment tuning, a post‑training technique that uses a single commitment parameter to blend supervised fine‑tuning and reinforcement learning, enabling reasoning models to learn from question‑answer pairs without annotated rationales. The method, called JQloss, dynamically amplifies difficult examples and is aimed at improving reasoning in text, robotics, cross‑modal control, and science tasks.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate</title>
-    <link>https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/</link>
-    <guid>https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/</guid>
-    <pubDate>Fri, 04 Dec 2026 09:51:07 +0000</pubDate>
-    <description>&lt;p&gt;Nvidia CEO Jensen Huang faced intense Senate scrutiny over potential chip diversion to China, with evidence of Blackwell chips found in a Megaspeed-linked facility and the company admitting smuggling incidents. Nvidia announced it will bolster controls with new compliance roles, a board oversight committee, and Fleet Intelligence technology to trace chip flows.&lt;/p&gt;</description>
+    <title>[News] Qwen4-35B-A3B stuns: a small, fast, cheap Apache 2.0 open weights model that can run locally on standard laptops</title>
+    <link>https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops</link>
+    <guid>https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops</guid>
+    <pubDate>Sat, 05 Dec 2026 00:57:32 +0000</pubDate>
+    <description>&lt;p&gt;Alibaba released Qwen4-35B-A3B, an open‑weight model under the Apache 2.0 license, available on Hugging Face and ModelScope. The model is lightweight enough to run locally on standard laptops.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Intuit and OpenAI build NightFalcon to secure complex workflows</title>
-    <link>https://openai.com/business/customer-stories/intuit</link>
-    <guid>https://openai.com/business/customer-stories/intuit</guid>
-    <pubDate>Fri, 04 Dec 2026 09:51:07 +0000</pubDate>
-    <description>&lt;p&gt;Intuit and OpenAI have launched NightFalcon, an AI‑powered security review system that scans complex business workflows across multiple services and repositories to identify authorization gaps, excessive permissions, and missing authentication. The system delivers findings tied to business impact, enabling engineers to validate and remediate vulnerabilities more efficiently.&lt;/p&gt;</description>
+    <title>[News] AI Kids Toys Are Close to Extinction This Christmas</title>
+    <link>https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/</link>
+    <guid>https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/</guid>
+    <pubDate>Sat, 05 Dec 2026 00:57:32 +0000</pubDate>
+    <description>&lt;p&gt;Amazon has removed AI-powered kids’ toys from its US storefront, citing safety and privacy concerns, and announced new prescreening guidelines for the category. State and retail bans also target these toys due to inappropriate content and data‑collection risks.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   <item>
-    <title>[News] Vibe-coding startups look to advertising for growth, but spam risks loom</title>
-    <link>https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/</link>
-    <guid>https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/</guid>
-    <pubDate>Fri, 04 Dec 2026 09:51:07 +0000</pubDate>
-    <description>&lt;p&gt;Emergent, backed by Google, launched an AI agent that automatically creates, runs, and optimizes Google Ads campaigns, aiming to monetize through campaign management fees and AI token usage. The move highlights growing AI‑powered ad automation but raises concerns about spam and ad fraud, with potential implications for broader digital advertising ecosystems.&lt;/p&gt;</description>
+    <title>[News] TSMC adds $100B to Arizona factory because everyone is thirsty for chips</title>
+    <link>https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/</link>
+    <guid>https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/</guid>
+    <pubDate>Sat, 05 Dec 2026 00:57:32 +0000</pubDate>
+    <description>&lt;p&gt;TSMC announced a $100 billion investment in a new wafer factory in Arizona during a Friday groundbreaking ceremony. The expansion will add a fifth chip‑making plant to the company’s already massive U.S. campus.&lt;/p&gt;</description>
     <category>Industry News</category>
   </item>
   </channel>
